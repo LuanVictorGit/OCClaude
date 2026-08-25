@@ -1,7 +1,8 @@
 import { ProviderError } from "./base.js";
 
 export async function forwardAnthropic({ anthropicReq, config, signal, isStream = false }) {
-  const url = `${config.upstream.baseUrl}/v1/messages`;
+  const clean = (config.upstream.baseUrl || "").replace(/\/+$/, "");
+  const url = clean.endsWith("/v1") ? `${clean}/messages` : `${clean}/v1/messages`;
   const headers = {
     "Content-Type": "application/json",
     Accept: isStream ? "text/event-stream" : "application/json",
